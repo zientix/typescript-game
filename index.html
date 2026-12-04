@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ucieczka z piwnicy</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>Ucieczka z piwnicy wersja Isaac</h1>
+    <p>Klikaj przyciski albo wpisuj komendy w konsoli przeglądarki (F12).</p>
+
+    <pre id="ekran"></pre>
+
+    <div>
+      <button onclick="gra.lewo()">← lewo</button>
+      <button onclick="gra.prawo()">prawo →</button>
+      <button onclick="gra.atak()">atak</button>
+      <button onclick="gra.unik()">unik</button>
+      <button onclick="gra.otworz()">otwórz</button>
+      <button onclick="gra.wyjdz()">wyjdź</button>
+    </div>
+
+    <div>
+      <button onclick="gra.zbierz()">zbierz</button>
+      <button onclick="gra.zbierz('lzy')">zbierz łzy</button>
+      <button onclick="gra.zbierz('amulet')">zbierz amulet</button>
+      <button onclick="gra.uzyj('serce')">użyj serce</button>
+      <button onclick="gra.uzyj('bomba')">użyj bombę</button>
+    </div>
+
+    <div>
+      <button onclick="gra.kup('serce')">kup serce</button>
+      <button onclick="gra.kup('bomba')">kup bombę</button>
+      <button onclick="gra.kup('lzy')">kup łzy</button>
+      <button onclick="gra.kup('amulet')">kup amulet</button>
+    </div>
+
+    <div>
+      <button onclick="gra.mapa()">mapa</button>
+      <button onclick="gra.status()">status</button>
+      <button onclick="gra.pomoc()">pomoc</button>
+      <button onclick="gra.start()">nowa gra</button>
+      <button onclick="document.getElementById('ekran').textContent = ''">wyczyść</button>
+    </div>
+
+    <div>
+      <textarea id="zapis" rows="3" placeholder="tu pojawi się zapis gry"></textarea>
+      <button onclick="document.getElementById('zapis').value = gra.eksportuj()">zapisz</button>
+      <button onclick="gra.importuj(document.getElementById('zapis').value)">wczytaj</button>
+    </div>
+
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>
